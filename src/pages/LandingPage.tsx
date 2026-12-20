@@ -93,12 +93,26 @@ export function LandingPage() {
             <h2 id="platform-title">Evidence, made <em>actionable.</em></h2>
             <p>Explore public study records, publications, imaging metadata, and source quality in one traceable workspace.</p>
           </div>
-          <div className="landing-workflow-links">
-            <span><FlaskConical /><strong>Clinical trials</strong><small>Browse registry records and study status</small></span>
-            <span><BookOpen /><span><strong>Research literature</strong><small>Review retrieved publication metadata</small></span></span>
-            <span><ScanLine /><span><strong>Imaging archive</strong><small>Explore collection and series metadata</small></span></span>
-            <span><Activity /><span><strong>Data intelligence</strong><small>Review source metadata quality findings</small></span></span>
-          </div>
+          <article className="landing-workflow-card">
+            <FlaskConical aria-hidden="true" />
+            <strong>Clinical trials</strong>
+            <small>Browse registry records and study status</small>
+          </article>
+          <article className="landing-workflow-card">
+            <BookOpen aria-hidden="true" />
+            <strong>Research literature</strong>
+            <small>Review retrieved publication metadata</small>
+          </article>
+          <article className="landing-workflow-card">
+            <ScanLine aria-hidden="true" />
+            <strong>Imaging archive</strong>
+            <small>Explore collection and series metadata</small>
+          </article>
+          <article className="landing-workflow-card">
+            <Activity aria-hidden="true" />
+            <strong>Data intelligence</strong>
+            <small>Review source metadata quality findings</small>
+          </article>
           <footer className="landing-footer"><span>CLINIQ · Clinical Research Intelligence</span><a href="#platform">Open workspace <ArrowRight size={13} /></a></footer>
         </section>
       </main>

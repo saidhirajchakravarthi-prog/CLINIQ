@@ -1752,6 +1752,69 @@ textarea {
   background: #e5c77f;
 }
 
+/* Workflow cards - consistent semantic articles */
+.landing-workflow-card {
+  flex: 0 0 calc(25% - clamp(1rem, 4vw, 1.5rem));
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+.landing-workflow-card:hover {
+  border-color: rgba(100, 129, 108, 0.55);
+  background: rgba(255, 255, 255, 1);
+}
+.landing-workflow-card:focus-visible {
+  outline: 2px solid var(--color-champagne-dark);
+  outline-offset: 2px;
+}
+.landing-workflow-card:focus-visible:hover {
+  border-color: var(--color-primary);
+}
+
+/* Reduce motion for workflow cards */
+@media (prefers-reduced-motion: reduce) {
+  .landing-workflow-card {
+    transition: none;
+  }
+}
+.landing-workflow-card .lucide-react {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.landing-workflow-card strong {
+  color: var(--color-primary);
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  font-weight: 600;
+}
+.landing-workflow-card small {
+  color: var(--color-text-secondary);
+  font-size: clamp(0.65rem, 1.5vw, 0.76rem);
+  line-height: 1.4;
+}
+
+/* Mobile: stack cards on smaller screens */
+@media (max-width: 1150px) {
+  .landing-workflow-card {
+    flex: 0 0 calc(50% - clamp(1rem, 4vw, 1rem));
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
+  .landing-workflow-card {
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 .landing-hero {
   position: relative;
   z-index: 2;
