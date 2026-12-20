@@ -1,0 +1,47 @@
+{
+  "name": "cliniq",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint src server scripts vite.config.ts",
+    "test": "node server/test/run-tests.mjs",
+    "db:backup": "node server/backup-cli.mjs create",
+    "db:backup:verify": "node server/backup-cli.mjs verify",
+    "db:restore": "node server/backup-cli.mjs restore",
+    "db:migration:preflight": "node server/migration-preflight-cli.mjs",
+    "db:audit:verify": "node server/audit-integrity-cli.mjs",
+    "preview": "vite preview",
+    "demo:prepare": "node scripts/demo/setup-phase5.mjs",
+    "demo:reset": "node scripts/demo/reset-phase5.mjs",
+    "demo:exposure-regression": "node scripts/demo/exposure-ui-regression.mjs",
+    "demo:pilot-rehearsal": "node scripts/demo/pilot-rehearsal.mjs",
+    "backup:phase10-drill": "node scripts/backup/phase10-drill.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-react": "^1.82.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.2",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3-multiple-ciphers": "13.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

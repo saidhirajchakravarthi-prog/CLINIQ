@@ -1,0 +1,60 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Data and databases - NEVER include real databases
+/data/cliniq.db
+/data/cliniq.db-journal
+/data/cliniq.db-wal
+/data/cliniq.db-shm
+/backups/
+*.cliniq-backup
+*.key
+*.env
+!.env.example
+
+# Sensitive files and keys
+*.pem
+*.pfx
+secrets*
+credentials*
+
+# Node modules
+node_modules
+dist
+dist-ssr
+
+# Temp files and outputs
+*.tmp
+*.temp
+test-output*.txt
+test-results.txt
+test_sqlcipher*.mjs
+vite-err.txt
+vite-out.txt
+
+# Generated and distribution files
+/dist/
+/dist-ssr/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+.idea
+
+# CLINIQ-specific exclusions
+/fix_pj2.py
+/fix_research_sites.py
+/fix_researchsites.py
+/write_researchsites.py
+/deploy/
+/release/
+/test-run-diRECTORY/
+/test-sqlcipher*.mjs
+/test_output*.txt
+/testoutput*.txt

@@ -1,0 +1,362 @@
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, Search, ChevronDown, XMark, Plus, Edit, Trash } from 'lucide-react'
+import { ApiError, apiGet, apiMutateWithCsrf } from '../lib/api'
+
+export function ResearchSitesPage() {
+  const [sites, setSites] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+  const [total, setTotal] = useState(0)
+  const [filters, setFilters] = useState({ studyId: '', status: '', search: '' })
+  const navigate = useNavigate()
+  interface Site {
+    site_id: string
+    organization_id: string | null
+    study_id: string | null
+    name: string
+  const fetchSites = async (resetPage = false) => {
+    try {
+      setLoading(true)
+      setError('')
+
+  const handleFilterChange = (e) => {
+    const { name, value } = e.target
+    setFilters({ ...filters, [name]: value })
+    if (name !== 'page') {
+      setPage(1)
+  const handleCreate = async (siteData) => {
+    try {
+      setLoading(true)
+      const response = await apiMutateWithCsrf('/api/sites', 'POST', siteData)
+      setSites(prev => [response.data, ...prev])
+  const handleUpdate = async (siteId, updates) => {
+    try {
+      setLoading(true)
+      const response = await apiMutateWithCsrf('/api/sites/' + siteId, 'PATCH', updates)
+      setSites(prev => prev.map(s => s.site_id === siteId ? response.data : s))
+  const handleDelete = async (siteId) => {
+    if (!window.confirm('Are you sure you want to delete this site?')) return
+    try {
+      setLoading(true)
+      await apiMutateWithCsrf('/api/sites/' + siteId, 'DELETE')
+  useEffect(() => {
+    fetchSites(true)
+  }, [filters])
+      setSites(prev => prev.filter(s => s.site_id !== siteId))
+      setTotal(prev.total - 1)
+      setLoading(false)
+    } catch (err) {
+      setError('Failed to delete site')
+      setLoading(false)
+    }
+  return (
+    <div className='min-h-screen bg-warm-ivory'>
+      <div className='max-w-7xl mx-auto px-4 py-6'>
+        <h1 className='text-2xl font-bold text-forest-green mb-4'>
+          Research Sites
+          <Plus className='text-forest-green ml-2 cursor-pointer'
+                onClick={() => setFilters(prev => ({ ...prev, studyId: '' }))}
+                title='Create new site'
+          />
+        </h1>
+        <div className='bg-white rounded-lg shadow-sm p-4 mb-6 border border-muted-green/20'>
+          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3'>
+            <div>
+              <label className='text-sm text-muted-green font-medium mb-1 block'>
+                Study
+              </label>
+              <select
+                name='studyId'
+                value={filters.studyId}
+                onChange={handleFilterChange}
+                className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+              >
+                <option value=''>All studies</option>
+              </select>
+            </div>
+            <div>
+              <label className='text-sm text-muted-green font-medium mb-1 block'>
+                Status
+              </label>
+              <select
+        {loading ? (
+          <div className='py-8 text-center'>
+            <span className='text-muted-green animate-spin' />
+          </div>
+        ) : sites.length === 0 ? (
+          <div className='py-8 text-center text-muted-green'>
+            <XMark className='mx-auto mb-2 w-12 h-12 opacity-50' />
+            <p>No sites found</p>
+          </div>
+        ) : (
+          <table className='min-w-full rounded-lg border border-muted-green/20'>
+              <thead>
+                <tr className='border-b border-muted-green/30'>
+                  <th className='text-left text-sm font-medium text-muted-green p-4'>
+                    Site ID
+                  </th>
+                  <th className='text-left text-sm font-medium text-muted-green p-4'>
+                    Study
+                  </th>
+                  <th className='text-left text-sm font-medium text-muted-green p-4'>
+                    Status
+                  </th>
+                  <th className='text-left text-sm font-medium text-muted-green p-4'>
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sites.map((site) => (
+                  <tr key={site.site_id} className='border-b border-muted-green/10 hover:bg-champagne'>
+        {total > pageSize && (
+          <div className='mt-6 flex justify-center'>
+            <nav className='flex items-center gap-2'>
+              <button
+                onClick={() => setPage(1)}
+                disabled={page === 1}
+                className='px-3 py-1 border rounded text-sm font-medium ' + (page === 1 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-forest-green text-forest-green')
+              >
+                First
+              </button>
+              <button
+                onClick={() => setPage(prev => Math.max(1, prev - 1))}
+                disabled={page === 1}
+                className='px-3 py-1 border rounded text-sm font-medium ' + (page === 1 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-forest-green text-forest-green')
+              >
+                Previous
+              </button>
+              <span className='text-sm text-muted-green'>
+                Page {page} of {Math.ceil(total / pageSize)}
+              </span>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mb-4'>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Site Name <span className='text-red-500'>*</span>
+                </label>
+                <input
+                  type='text'
+                  name='name'
+                  required
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                />
+              </div>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Study ID
+                </label>
+                <input
+                  type='text'
+                  name='studyId'
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                />
+              </div>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Site Code
+                </label>
+                <input
+                  type='text'
+                  name='siteCode'
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                />
+              </div>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Status
+                </label>
+                <select
+                  name='status'
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                >
+            {error && (
+              <p className='mt-2 text-sm text-red-600'>{error}</p>
+            )}
+          </form>
+        </div>
+      </div>
+    </div>
+  )
+}
+                  <option value='active'>Active</option>
+                  <option value='inactive'>Inactive</option>
+                  <option value='pending'>Pending</option>
+                </select>
+              </div>
+            </div>
+            <div className='grid grid-cols-1 md:grid-cols-4 gap-4 mb-4'>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Principal Investigator
+                </label>
+                <input
+                  type='text'
+                  name='principalInvestigator'
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                />
+              </div>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Contact Email
+                </label>
+                <input
+                  type='email'
+                  name='contactEmail'
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                />
+              </div>
+              <div>
+                <label className='text-sm text-muted-green font-medium block mb-1'>
+                  Organization ID
+                </label>
+                <input
+                  type='text'
+                  name='organizationId'
+                  className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+                />
+              </div>
+            </div>
+            <button
+              type='submit'
+              className='w-full bg-forest-green text-white py-2 rounded-lg font-medium hover:bg-green-700 transition-colors'
+            >
+              Create Site
+            </button>
+            {error && (
+              <p className='mt-2 text-sm text-red-600'>{error}</p>
+            )}
+          </form>
+              <button
+                onClick={() => setPage(prev => Math.min(Math.ceil(total / pageSize), prev + 1))}
+                disabled={page >= Math.ceil(total / pageSize)}
+                className='px-3 py-1 border rounded text-sm font-medium ' + (page >= Math.ceil(total / pageSize) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-forest-green text-forest-green')
+              >
+                Next
+              </button>
+              <button
+                onClick={() => setPage(Math.ceil(total / pageSize))}
+                disabled={page >= Math.ceil(total / pageSize)}
+                className='px-3 py-1 border rounded text-sm font-medium ' + (page >= Math.ceil(total / pageSize) ? 'opacity-50 cursor-not-allowed' : 'hover:bg-forest-green text-forest-green')
+              >
+                Last
+              </button>
+            </nav>
+          </div>
+        )}
+
+        <div className='mt-8 bg-white rounded-lg shadow-sm p-6 border border-muted-green/20 max-w-2xl mx-auto'>
+          <h2 className='text-xl font-bold text-forest-green mb-4'>Create New Site</h2>
+                    <td className='text-sm font-medium text-forest-green p-4'>
+                      {site.site_id}
+                    </td>
+                    <td className='text-sm text-muted-green p-4'>
+                      {site.study_id || '-'}
+                    </td>
+                    <td className='text-sm p-4'>
+                      <span
+                        className='dashboard-status-tag dashboard-status-'
+                          + site.status.toLowerCase().includes('recruit') ? 'recruiting'
+                          : site.status.toLowerCase().includes('complete') ? 'completed'
+                          : site.status.toLowerCase().includes('withdraw') || site.status.toLowerCase().includes('terminat') ? 'closed' : 'neutral'
+                      >
+                        {site.status}
+                      </span>
+                    </td>
+                    <td className='text-sm p-4'>
+                      <div className='flex gap-2'>
+                        <Link
+                          to='/research-sites/' + site.site_id
+                          className='text-blue-600 hover:underline text-sm'
+                        >
+                          View
+                        </Link>
+                        <button
+                          onClick={() => navigate('/research-sites/' + site.site_id)}
+                          className='text-yellow-600 hover:underline text-sm'
+                        >
+                          Details
+                        </button>
+                        <button
+                          className='text-red-600 hover:underline text-sm'
+                          onClick={() => handleDelete(site.site_id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          <div className='overflow-x-auto'>
+                name='status'
+                value={filters.status}
+                onChange={handleFilterChange}
+                className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+              >
+                <option value=''>All statuses</option>
+                <option value='active'>Active</option>
+                <option value='inactive'>Inactive</option>
+                <option value='pending'>Pending</option>
+              </select>
+            </div>
+            <div>
+              <label className='text-sm text-muted-green font-medium mb-1 block'>
+                Search
+              </label>
+              <input
+                type='text'
+                name='search'
+                value={filters.search}
+                onChange={handleFilterChange}
+                placeholder='Search by site ID, name, or code...'
+                className='w-full px-3 py-2 border border-muted-green rounded text-sm focus:outline-none focus:ring-1 focus:ring-forest-green'
+              />
+            </div>
+          </div>
+        </div>
+  }
+      setLoading(false)
+      fetchSites(true)
+    } catch (err) {
+      setError('Failed to update site')
+      setLoading(false)
+    }
+  }
+      setLoading(false)
+      fetchSites(true)
+    } catch (err) {
+      setError('Failed to create site')
+      setLoading(false)
+    }
+  }
+    }
+  }
+      const params = new URLSearchParams()
+      if (filters.studyId) params.append('studyId', filters.studyId)
+      if (filters.status) params.append('status', filters.status)
+      if (filters.search) params.append('search', filters.search)
+      params.append('limit', String(pageSize))
+      params.append('offset', resetPage ? '0' : String((page - 1) * pageSize))
+
+      const response = await apiGet('/api/sites?' + params.toString())
+
+      setSites(response.data.sites || [])
+      setTotal(response.data.total || 0)
+      setLoading(false)
+    } catch (err) {
+      setError('Failed to load sites')
+      setSites([])
+      setTotal(0)
+      setLoading(false)
+    }
+  }
+    site_code: string | null
+    address: string | null
+    status: string
+    principalInvestigator: string | null
+    contactEmail: string | null
+  }
