@@ -57,8 +57,6 @@ vite-out.txt
 *.key
 *.env
 !.env.example
-!.env.local
-!.env.production
 
 # Sensitive files and keys
 *.pem

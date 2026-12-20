@@ -42,15 +42,11 @@ export function LandingPage() {
         </Link>
 
         <nav className="landing-nav" aria-label="Main navigation">
-          <a className="landing-nav-active" href="#overview">Overview</a>
-          <Link to="/publications">Research</Link>
-          <Link to="/clinical-trials">Trials</Link>
-          <Link to="/ai-intelligence">Analytics</Link>
-          <a href="#platform">About</a>
-        </nav>
-
+  <a className="landing-nav-active" href="#overview">Overview</a>
+  <a href="#platform">Platform</a>
+            </nav>
         <Link to="/dashboard" className="landing-dashboard-link">
-          Access Dashboard <ArrowRight size={15} />
+          Explore Platform <ArrowRight size={15} />
         </Link>
       </header>
 
