@@ -45,9 +45,9 @@ export function LandingPage() {
   <a className="landing-nav-active" href="#overview">Overview</a>
   <a href="#platform">Platform</a>
             </nav>
-        <Link to="/dashboard" className="landing-dashboard-link">
+        <a href="#platform" className="landing-dashboard-link">
           Explore Platform <ArrowRight size={15} />
-        </Link>
+        </a>
       </header>
 
       <main>
@@ -60,9 +60,9 @@ export function LandingPage() {
             </h1>
             <p className="landing-subtitle">Real-time research. Real-world impact.</p>
             <div className="landing-actions">
-              <Link to="/dashboard" className="landing-primary-action">
+              <a href="#platform" className="landing-primary-action">
                 Explore Platform <ArrowRight size={17} />
-              </Link>
+              </a>
               <a className="landing-secondary-action" href="#platform">
                 <span className="landing-play-mark">›</span> Learn More
               </a>
@@ -94,12 +94,12 @@ export function LandingPage() {
             <p>Explore public study records, publications, imaging metadata, and source quality in one traceable workspace.</p>
           </div>
           <div className="landing-workflow-links">
-            <Link to="/clinical-trials"><FlaskConical /><span><strong>Clinical trials</strong><small>Browse registry records and study status</small></span><ArrowRight /></Link>
-            <Link to="/publications"><BookOpen /><span><strong>Research literature</strong><small>Review retrieved publication metadata</small></span><ArrowRight /></Link>
-            <Link to="/imaging"><ScanLine /><span><strong>Imaging archive</strong><small>Explore collection and series metadata</small></span><ArrowRight /></Link>
-            <Link to="/ai-intelligence"><Activity /><span><strong>Data intelligence</strong><small>Review source metadata quality findings</small></span><ArrowRight /></Link>
+            <span><FlaskConical /><strong>Clinical trials</strong><small>Browse registry records and study status</small></span>
+            <span><BookOpen /><span><strong>Research literature</strong><small>Review retrieved publication metadata</small></span></span>
+            <span><ScanLine /><span><strong>Imaging archive</strong><small>Explore collection and series metadata</small></span></span>
+            <span><Activity /><span><strong>Data intelligence</strong><small>Review source metadata quality findings</small></span></span>
           </div>
-          <footer className="landing-footer"><span>CLINIQ · Clinical Research Intelligence</span><Link to="/dashboard">Open workspace <ArrowRight size={13} /></Link></footer>
+          <footer className="landing-footer"><span>CLINIQ · Clinical Research Intelligence</span><a href="#platform">Open workspace <ArrowRight size={13} /></a></footer>
         </section>
       </main>
     </div>
