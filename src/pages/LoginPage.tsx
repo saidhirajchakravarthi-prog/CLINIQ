@@ -30,9 +30,9 @@ export function LoginPage() {
   }
 
   return (
-    <div className="login-page">
-      <div className="login-atmosphere" aria-hidden="true" />
-      <div className="login-wrapper">
+    <div className="login-page relative">
+      <div className="login-atmosphere absolute inset-0 z-0 flex items-center justify-center" aria-hidden="true" />
+      <div className="login-wrapper relative z-10">
         <header className="login-header">
           <div className="login-brand">
             <svg viewBox="0 0 42 42" aria-hidden="true">
