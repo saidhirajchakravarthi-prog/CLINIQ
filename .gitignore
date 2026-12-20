@@ -47,6 +47,38 @@ vite-out.txt
 .DS_Store
 .idea
 
+# Data and databases - NEVER include real databases
+/data/cliniq.db
+/data/cliniq.db-journal
+/data/cliniq.db-wal
+/data/cliniq.db-shm
+/backups/
+*.cliniq-backup
+*.key
+*.env
+!.env.example
+!.env.local
+!.env.production
+
+# Sensitive files and keys
+*.pem
+*.pfx
+secrets*
+credentials*
+api_tokens*
+auth_tokens*
+
+# Environment files (only .env.example is allowed)
+.env
+.env.local
+.env.production
+!.env.example
+
+# Node modules
+node_modules
+dist
+dist-ssr
+
 # CLINIQ-specific exclusions
 /fix_pj2.py
 /fix_research_sites.py
@@ -58,3 +90,10 @@ vite-out.txt
 /test-sqlcipher*.mjs
 /test_output*.txt
 /testoutput*.txt
+
+# Temporary source artifacts
+*.bak
+*.old
+*.new
+*.txt
+!README.txt

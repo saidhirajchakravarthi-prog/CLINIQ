@@ -31,8 +31,10 @@
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0"
   },
-  "optionalDependencies": {
+  "dependencies": {
     "better-sqlite3-multiple-ciphers": "13.2.0"
+  },
+  "optionalDependencies": {
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
