@@ -14,27 +14,27 @@
     "db:restore": "node server/backup-cli.mjs restore",
     "db:migration:preflight": "node server/migration-preflight-cli.mjs",
     "db:audit:verify": "node server/audit-integrity-cli.mjs",
-    "preview": "vite preview",
+    "preview": "npm run build && wrangler dev",
     "demo:prepare": "node scripts/demo/setup-phase5.mjs",
     "demo:reset": "node scripts/demo/reset-phase5.mjs",
     "demo:exposure-regression": "node scripts/demo/exposure-ui-regression.mjs",
     "demo:pilot-rehearsal": "node scripts/demo/pilot-rehearsal.mjs",
-    "backup:phase10-drill": "node scripts/backup/phase10-drill.mjs"
+    "backup:phase10-drill": "node scripts/backup/phase10-drill.mjs",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "better-sqlite3-multiple-ciphers": "13.2.0",
     "lucide-react": "^1.82.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
     "recharts": "^3.11.2",
     "tailwindcss": "^4.3.5",
-    "three": "^0.187.0",
-    "better-sqlite3-multiple-ciphers": "13.2.0"
-  },
-  "optionalDependencies": {
+    "three": "^0.187.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -42,6 +42,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "wrangler": "^4.176.0"
   }
 }
